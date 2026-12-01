@@ -1,11 +1,14 @@
 const categoria = document.getElementById("Categoria")
 const gastos = document.getElementById("hijo2")
+let monto = document.getElementById("Monto")
+let fecha = document.getElementById("Fecha")
 fetch("http://localhost:3000/api/categorias")
+
  
 .then(respuesta => respuesta.json())
 .then(datos => {
     for (let i = 0; i < datos.length; i++) {
-        categoria.innerHTML += `<option>${datos[i].nombre}</option>`
+        categoria.innerHTML += `<option value="${datos[i].id_categoria}">${datos[i].nombre}</option>`
     }
 })
  
@@ -28,4 +31,5 @@ fetch("http://localhost:3000/api/gastos")
             </div>`
     }
 })
+
 
