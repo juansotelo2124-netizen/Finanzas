@@ -31,5 +31,17 @@ fetch("http://localhost:3000/api/gastos")
             </div>`
     }
 })
+function guardarGasto(){
+  const formulario ={
+     monto: monto.valueAsNumber,
+     fecha: fecha.value,
+     categoria: categoria.value }
+     console.log(formulario)
+}
+fetch("http://localhost:3000/api/gastos", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"}
+})
 
 
